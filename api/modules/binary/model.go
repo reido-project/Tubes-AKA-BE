@@ -32,5 +32,5 @@ type transaction struct {
 type response struct {
 	Data        transaction `json:"data"`
 	Total       float64     `json:"total"`
-	RunningTime uint64      `json:"running_time"`
+	RunningTime float64     `json:"running_time"`
 }

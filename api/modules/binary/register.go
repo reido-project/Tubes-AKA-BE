@@ -12,5 +12,5 @@ func Register(app *fiber.App, db *goqu.Database) {
 
 	binary := app.Group("/binary")
 
-	binary.Post("/:transaction_id", handler.search)
+	binary.Get("/:transaction_id", handler.search)
 }
