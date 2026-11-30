@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/cors"
 	"github.com/joho/godotenv"
 	"gitlab.com/Norvet/nvtdberr"
 	sqlbuilder "gitlab.com/Norvet/nvtsb"
@@ -18,6 +19,9 @@ import (
 
 func main() {
 	// Load .env
+
+	
+
 	if err := godotenv.Load("../.env"); err != nil {
 		log.Fatalf("Fatal: .env file not found. Please copy .env.example to .env\nGuide/Template: https://github.com/reido-project/Norvet\nDetails: %v", err)
 	}
@@ -26,6 +30,10 @@ func main() {
 	app := fiber.New(fiber.Config{
 		AppName: fmt.Sprintf("%s v%s", os.Getenv("APP_NAME"), os.Getenv("APP_VERSION")),
 	})
+
+	app.Use(cors.New(cors.Config{
+    AllowOrigins: []string{"http://localhost:5173"},
+	}))
 
 	// Initialize Norvet libraries
 	diagnostic, err := initNorvet()
