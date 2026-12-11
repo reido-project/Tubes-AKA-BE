@@ -65,3 +65,4 @@ func binarySearch(data []transaction, id uint64, bawah int, atas int) int {
 
 	return -1
 }
+
