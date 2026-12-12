@@ -19,9 +19,6 @@ import (
 
 func main() {
 	// Load .env
-
-	
-
 	if err := godotenv.Load("../.env"); err != nil {
 		log.Fatalf("Fatal: .env file not found. Please copy .env.example to .env\nGuide/Template: https://github.com/reido-project/Norvet\nDetails: %v", err)
 	}
@@ -32,7 +29,7 @@ func main() {
 	})
 
 	app.Use(cors.New(cors.Config{
-    AllowOrigins: []string{"http://localhost:5173"},
+		AllowOrigins: []string{"http://localhost:5173"},
 	}))
 
 	// Initialize Norvet libraries
