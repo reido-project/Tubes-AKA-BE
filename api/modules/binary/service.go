@@ -53,16 +53,17 @@ func (s *service) search(id uint64) (*response, error) {
 }
 
 func binarySearch(data []transaction, id uint64, bawah int, atas int) int {
+	if bawah > atas {
+		return -1
+	}
+
 	mid := (atas + bawah) / 2
 
 	if data[mid].ID > id {
 		return binarySearch(data, id, bawah, mid-1)
 	} else if data[mid].ID < id {
 		return binarySearch(data, id, mid+1, atas)
-	} else if data[mid].ID == id {
-		return mid
 	}
 
-	return -1
+	return mid
 }
-
