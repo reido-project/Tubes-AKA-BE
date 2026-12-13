@@ -20,16 +20,21 @@ func (s *service) search(id uint64) (*response, error) {
 		return nil, err
 	}
 
+	iterasi := 100000
+	var resultIndex int
+
 	start := time.Now()
-	resultIndex := linearSearch(data, id)
+	for i := 0; i < iterasi; i++ {
+		resultIndex = linearSearch(data, id)
+	}
 	runningTime := time.Since(start)
 
-	runningTimeNs := float64(runningTime)
-	runningTimeMicro := runningTimeNs / float64(time.Microsecond)
+	avgNs := float64(runningTime.Nanoseconds()) / float64(iterasi)
+	avgMicro := math.Round((avgNs/1000.0)*1000) / 1000
 
 	response := &response{
 		Total:       0.0,
-		RunningTime: runningTimeMicro,
+		RunningTime: avgMicro,
 	}
 
 	if resultIndex >= 0 && resultIndex < len(data) {
