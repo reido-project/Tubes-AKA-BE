@@ -20,17 +20,20 @@ func (s *service) search(id uint64) (*response, error) {
 		return nil, err
 	}
 
-	iterasi := 100000
 	var resultIndex int
+	var total time.Duration
 
-	start := time.Now()
-	for i := 0; i < iterasi; i++ {
-		resultIndex = linearSearch(data, id)
+	for range sampleCount {
+		evictCache()
+
+		start := time.Now()
+		searchSink = linearSearch(data, id)
+		total += time.Since(start)
 	}
-	runningTime := time.Since(start)
+	resultIndex = searchSink
 
-	avgNs := float64(runningTime.Nanoseconds()) / float64(iterasi)
-	avgMicro := math.Round((avgNs/1000.0)*1000) / 1000
+	avgNs := float64(total.Nanoseconds()) / sampleCount
+	avgMicro := math.Round(avgNs) / 1000
 
 	response := &response{
 		Total:       0.0,
@@ -55,6 +58,18 @@ func (s *service) search(id uint64) (*response, error) {
 	}
 
 	return response, nil
+}
+
+var searchSink int
+
+const sampleCount = 101
+
+var evictBuf = make([]byte, 64<<20) // 64 MiB, L3 lu 16 MiB
+
+func evictCache() {
+	for i := 0; i < len(evictBuf); i += 64 { // 1 byte per cache line
+		evictBuf[i]++
+	}
 }
 
 func linearSearch(data []transaction, id uint64) int {
